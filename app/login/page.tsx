@@ -120,7 +120,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
           {settings.clinicLogo ? (
-            <img src={settings.clinicLogo} alt={settings.clinicName} className="max-w-[150px] object-contain" />
+            <img src={settings.clinicLogo} alt={settings.clinicName} className="max-w-[300px] object-contain" />
           ) : (
             <div className="flex flex-col items-center gap-2.5">
               <div className="w-14 h-14 rounded-2xl bg-plum text-white flex items-center justify-center shadow-sm">
@@ -231,14 +231,6 @@ export default function LoginPage() {
                   </button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-lg bg-canvas border border-line px-3 py-2">
-                    <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Clinic</div>
-                    <div className="text-ink font-medium">{settings.clinicName || 'Crelosia'}</div>
-                  </div>
-                  <div className="rounded-lg bg-canvas border border-line px-3 py-2">
-                    <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Role</div>
-                    <div className="text-ink font-medium">Demo Admin (Full Access)</div>
-                  </div>
                   <div className="rounded-lg bg-canvas border border-line px-3 py-2">
                     <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Email</div>
                     <div className="font-mono text-ink font-medium select-all">{DEMO_EMAIL}</div>
