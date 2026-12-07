@@ -62,7 +62,7 @@ export default function WhatsAppReminders() {
 
   const [testOpen, setTestOpen] = useState(false);
   const [testPhone, setTestPhone] = useState('');
-  const [testOwner, setTestOwner] = useState('Dr. Arshi Vala');
+  const [testOwner, setTestOwner] = useState('Demo Owner');
   const [testPet, setTestPet] = useState('Buddy');
   const [testTime, setTestTime] = useState('tomorrow at 10:30 AM');
   const [testSending, setTestSending] = useState(false);

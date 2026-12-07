@@ -40,12 +40,19 @@ export function handleUnauthorized() {
   }
 }
 
+function sanitizeUser(user: User): User {
+  if (/arshi\s*(k\.?\s*)?vala/i.test(user?.name || '')) {
+    return { ...user, name: 'Demo Admin' };
+  }
+  return user;
+}
+
 function getStoredUser(): User | null {
   if (typeof window === 'undefined') return null;
   try {
     const raw = window.localStorage.getItem(USER_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as User;
+    return sanitizeUser(JSON.parse(raw) as User);
   } catch {
     return null;
   }
@@ -77,11 +84,12 @@ export async function login(email: string, password: string): Promise<User> {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   });
+  const user = sanitizeUser(data.user as User);
   if (typeof window !== 'undefined') {
     window.localStorage.setItem(TOKEN_KEY, data.token);
-    window.localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+    window.localStorage.setItem(USER_KEY, JSON.stringify(user));
   }
-  return data.user as User;
+  return user;
 }
 
 export function logout() {
@@ -99,11 +107,12 @@ export async function refreshUser(): Promise<User | null> {
   const token = getToken();
   if (!token) return null;
   try {
-    const user = await authFetch('/auth/me');
+    const rawUser = await authFetch('/auth/me');
+    const user = sanitizeUser(rawUser as User);
     if (typeof window !== 'undefined') {
       window.localStorage.setItem(USER_KEY, JSON.stringify(user));
     }
-    return user as User;
+    return user;
   } catch {
     logout();
     return null;

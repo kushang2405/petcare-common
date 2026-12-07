@@ -82,10 +82,10 @@ export const LANGUAGE_LOCALES: Record<string, string> = {
 
 export const defaultSettings: ClinicSettings = {
   clinicName: 'Crelosia',
-  legalName: 'Crelosia',
-  phone: '',
+  legalName: 'Crelosia Veterinary Clinic',
+  phone: '+1 (555) 010-2030',
   email: 'contact@crelosia.com',
-  address: '',
+  address: '123 Pet Care Avenue, Demo City',
   website: '',
   taxId: '',
   registrationNumber: '',
@@ -126,7 +126,8 @@ function sanitizeBrandSettings(raw: Partial<ClinicSettings>): Partial<ClinicSett
   if (!out.email || /newlifepethospital/i.test(out.email)) out.email = defaultSettings.email;
   if (!out.emailFrom || /newlifepethospital/i.test(out.emailFrom)) out.emailFrom = defaultSettings.emailFrom;
   if (!out.emailReplyTo || /newlifepethospital/i.test(out.emailReplyTo)) out.emailReplyTo = defaultSettings.emailReplyTo;
-  if (out.address && /Opp\. Amisha hotel/i.test(out.address)) out.address = '';
+  if (!out.phone || /84888\s*20880|9586852475/.test(out.phone)) out.phone = defaultSettings.phone;
+  if (!out.address || /Opp\. Amisha hotel/i.test(out.address)) out.address = defaultSettings.address;
   return out;
 }
 

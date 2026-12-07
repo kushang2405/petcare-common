@@ -211,12 +211,12 @@ export default function LoginPage() {
               </form>
 
               <div className="mt-6 rounded-2xl border border-line bg-surface p-4 shadow-soft">
-                <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2 text-xs font-semibold text-ink">
                     <span className="w-6 h-6 rounded-lg bg-lilac text-plum flex items-center justify-center">
                       <Shield className="w-3.5 h-3.5" />
                     </span>
-                    Demo Credentials (Super Admin)
+                    Demo Login Details
                   </div>
                   <button
                     type="button"
@@ -227,10 +227,18 @@ export default function LoginPage() {
                     }}
                     className="text-[11px] font-semibold text-plum hover:underline"
                   >
-                    Fill fields
+                    Fill demo credentials
                   </button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg bg-canvas border border-line px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Clinic</div>
+                    <div className="text-ink font-medium">{settings.clinicName || 'Crelosia'}</div>
+                  </div>
+                  <div className="rounded-lg bg-canvas border border-line px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Role</div>
+                    <div className="text-ink font-medium">Demo Admin (Full Access)</div>
+                  </div>
                   <div className="rounded-lg bg-canvas border border-line px-3 py-2">
                     <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Email</div>
                     <div className="font-mono text-ink font-medium select-all">{DEMO_EMAIL}</div>

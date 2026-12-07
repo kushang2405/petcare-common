@@ -171,7 +171,7 @@ router.post(
     const to = normalizePhone(req.body?.phone);
     if (!to) return res.status(400).json({ error: 'NO_PHONE', message: 'Provide a valid phone number to test.' });
 
-    const ownerName = req.body?.ownerName || 'Dr. Arshi Vala';
+    const ownerName = req.body?.ownerName || 'Demo Owner';
     const petName = req.body?.petName || 'Buddy';
     const dateTime = req.body?.dateTime || 'tomorrow at 10:30 AM';
 

@@ -73,7 +73,7 @@ export default function ReportsPage() {
         pet,
         patientDetails: full.patientDetails || {
           sampleNo: '', date: new Date().toISOString().slice(0, 10), ageGender: '', registeredOn: '',
-          sampleType: '', referredBy: '', doctorName: 'Dr. Arshi K. Vala', doctorPosition: 'M.V.Sc (SURGERY & RADIOLOGY)', uhid: '',
+          sampleType: '', referredBy: '', doctorName: 'Dr. Demo Veterinarian', doctorPosition: 'M.V.Sc (Veterinary Medicine)', uhid: '',
         },
         analytes: full.analytes || [],
         logoDataUrl: full.logoData || undefined,

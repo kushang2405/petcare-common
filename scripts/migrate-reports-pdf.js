@@ -4,8 +4,7 @@ const { jsPDF } = require('jspdf');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
-const logoData = fs.readFileSync('C:/Users/KUSHANG TANAWALA/.gemini/antigravity/brain/1371a0fa-2e21-49d8-8287-e48eeed407cd/cropped_heart_logo.png');
-const DEFAULT_LOGO = 'data:image/png;base64,' + logoData.toString('base64');
+const DEFAULT_LOGO = '';
 
 const CBC_REFERENCE_RANGES = {
   haemoglobin: '11.0-19.0',
@@ -78,10 +77,10 @@ function formatApprovedDate(dateStr) {
 }
 
 function formatRefBy(ref) {
-  if (!ref || !ref.trim()) return 'Dr.ARSHI VALA (M.V.Sc)';
+  if (!ref || !ref.trim()) return 'Dr. Demo Veterinarian (M.V.Sc)';
   const cleaned = ref.trim();
-  if (/Dr\.?\s*ARSHI\s*VALA/i.test(cleaned)) {
-    return 'Dr.ARSHI VALA (M.V.Sc)';
+  if (/Dr\.?\s*ARSHI\s*(K\.?\s*)?VALA/i.test(cleaned)) {
+    return 'Dr. Demo Veterinarian (M.V.Sc)';
   }
   if (cleaned.includes('M.V.Sc') && !cleaned.includes('(M.V.Sc)')) {
     return cleaned.replace('M.V.Sc', '(M.V.Sc)');
@@ -90,7 +89,8 @@ function formatRefBy(ref) {
 }
 
 function formatDoctorName(name) {
-  const d = (name || 'Dr. Arshi K. Vala').trim();
+  const raw = (name || '').trim();
+  const d = !raw || /arshi\s*(k\.?\s*)?vala/i.test(raw) ? 'Dr. Demo Veterinarian' : raw;
   if (/^Dr\.?\s+/i.test(d)) return d;
   return 'Dr. ' + d;
 }

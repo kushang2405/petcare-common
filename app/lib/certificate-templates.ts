@@ -51,11 +51,11 @@ export type CertificateContent = {
 export const DEFAULT_LETTERHEAD: LetterheadSettings = {
   logoDataUrl: DEFAULT_REPORT_BANNER,
   clinicName: 'Crelosia',
-  address: '',
+  address: '123 Pet Care Avenue, Demo City',
   email: 'contact@crelosia.com',
-  phone: '',
-  doctorName: '',
-  doctorPosition: '',
+  phone: '+1 (555) 010-2030',
+  doctorName: 'Dr. Demo Veterinarian',
+  doctorPosition: 'M.V.Sc (Veterinary Medicine)',
 };
 
 export function buildCertificateContent(details: CertificateDetails, doctorName: string): CertificateContent {

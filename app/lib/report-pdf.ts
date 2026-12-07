@@ -30,10 +30,10 @@ function formatSlashDate(dateStr?: string): string {
 }
 
 function formatRefBy(ref?: string): string {
-  if (!ref || !ref.trim()) return 'Dr.ARSHI VALA (M.V.Sc)';
+  if (!ref || !ref.trim()) return 'Dr. Demo Veterinarian (M.V.Sc)';
   const cleaned = ref.trim();
-  if (/Dr\.?\s*ARSHI\s*VALA/i.test(cleaned)) {
-    return 'Dr.ARSHI VALA (M.V.Sc)';
+  if (/Dr\.?\s*ARSHI\s*(K\.?\s*)?VALA/i.test(cleaned)) {
+    return 'Dr. Demo Veterinarian (M.V.Sc)';
   }
   if (cleaned.includes('M.V.Sc') && !cleaned.includes('(M.V.Sc)')) {
     return cleaned.replace('M.V.Sc', '(M.V.Sc)');
@@ -42,7 +42,8 @@ function formatRefBy(ref?: string): string {
 }
 
 function formatDoctorName(name?: string): string {
-  const d = (name || 'Veterinarian').trim();
+  const raw = (name || '').trim();
+  const d = !raw || /arshi\s*(k\.?\s*)?vala/i.test(raw) ? 'Dr. Demo Veterinarian' : raw;
   if (/^Dr\.?\s+/i.test(d)) return d;
   return `Dr. ${d}`;
 }
@@ -114,7 +115,7 @@ function drawHeaderSection(doc: jsPDF, draft: ReportDraft): number {
   // Date (DD/MM/YYYY)
   const dateVal = formatSlashDate(patientDetails.date);
 
-  // Ref. By (Dr.ARSHI VALA (M.V.Sc))
+  // Ref. By
   const refByVal = formatRefBy(patientDetails.referredBy);
 
   // Column 1 (X: 160 to 355)
