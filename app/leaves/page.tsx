@@ -8,6 +8,7 @@ import Shell from '../components/Shell';
 import { Card, Button, EmptyState, Modal, Field, Select, Textarea, StatCard, DateInput } from '../components/ui';
 import { useDB } from '../lib/store';
 import { useAuth } from '../lib/auth';
+import { isAdminRole } from '../lib/platform';
 import {
   applyForLeave, decideLeaveRequest, LEAVE_TYPES, localDate,
 } from '../lib/attendance';
@@ -29,7 +30,7 @@ export default function LeavesPage() {
 
   if (!db) return <Shell title="Leave Requests" module="leaves"><div className="text-sm text-ink/50">Loading...</div></Shell>;
 
-  const isSuperAdmin = user?.role === 'Super Admin';
+  const isSuperAdmin = isAdminRole(user?.role);
   const myStaff = db.staff.find((s) => s.id === user?.id || s.email === user?.email) as Staff | undefined;
 
   const submitLeave = async () => {

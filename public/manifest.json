@@ -1,7 +1,7 @@
 
 {
-  "name": "New Life Pet Hospital",
-  "short_name": "New Life Pet Hospital",
+  "name": "Crelosia",
+  "short_name": "Crelosia",
   "description": "Patient records, appointments, billing and staff attendance in one place.",
   "start_url": "/login",
   "scope": "/",

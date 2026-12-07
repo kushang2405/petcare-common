@@ -42,7 +42,7 @@ function formatRefBy(ref?: string): string {
 }
 
 function formatDoctorName(name?: string): string {
-  const d = (name || 'Dr. Arshi K. Vala').trim();
+  const d = (name || 'Veterinarian').trim();
   if (/^Dr\.?\s+/i.test(d)) return d;
   return `Dr. ${d}`;
 }

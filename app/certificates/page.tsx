@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Building2, Eye, FileBadge, MessageCircle, Plus, Trash2 } from 'lucide-react';
+import { Building2, Eye, FileBadge, Plus, Trash2 } from 'lucide-react';
 import Shell from '../components/Shell';
 import { Button, Card, EmptyState, Modal, SectionTitle } from '../components/ui';
 import CertificateForm from '../components/certificate-form';
@@ -12,7 +12,6 @@ import { authFetch } from '../lib/auth';
 import { fetchLetterhead } from '../lib/certificate-letterhead';
 import { CERTIFICATE_TYPES, DEFAULT_LETTERHEAD, type CertificateSummary, type LetterheadSettings, type SavedCertificate } from '../lib/certificate-templates';
 import { openPdfDataUrlInNewTab } from '../lib/report-pdf';
-import { sendDocumentOnWhatsApp } from '../lib/whatsapp';
 
 const actionButton = 'w-10 h-10 rounded-lg flex items-center justify-center transition-colors hv-icon';
 
@@ -23,8 +22,6 @@ export default function CertificatesPage() {
   const [loadError, setLoadError] = useState('');
   const [openError, setOpenError] = useState('');
   const [openingId, setOpeningId] = useState('');
-  const [sendingId, setSendingId] = useState('');
-  const [notice, setNotice] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   const [letterheadOpen, setLetterheadOpen] = useState(false);
   const [deleting, setDeleting] = useState<CertificateSummary | null>(null);
@@ -67,19 +64,6 @@ export default function CertificatesPage() {
     }
   };
 
-  const sendOnWhatsApp = async (certificate: CertificateSummary) => {
-    setSendingId(certificate.id);
-    setNotice(null);
-    try {
-      await sendDocumentOnWhatsApp('certificates', certificate.id);
-      setNotice({ tone: 'ok', text: `The ${certificate.certificateType} certificate was sent on WhatsApp.` });
-    } catch (err) {
-      setNotice({ tone: 'err', text: (err as Error).message || 'Could not send the certificate on WhatsApp.' });
-    } finally {
-      setSendingId('');
-    }
-  };
-
   const confirmDelete = async () => {
     if (!deleting) return;
     setDeleteBusy(true);
@@ -111,7 +95,6 @@ export default function CertificatesPage() {
         />
         {loadError && <div className="mb-4 text-sm text-coral bg-coral/10 border border-coral/20 rounded-lg px-3 py-2">{loadError}</div>}
         {openError && <div className="mb-4 text-sm text-coral bg-coral/10 border border-coral/20 rounded-lg px-3 py-2">{openError}</div>}
-        {notice && <div className={`mb-4 text-sm rounded-lg px-3 py-2 border ${notice.tone === 'ok' ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-coral bg-coral/10 border-coral/20'}`}>{notice.text}</div>}
         <ListToolbar
           search={search}
           onSearch={(value) => { setSearch(value); setPage(1); }}
@@ -151,9 +134,6 @@ export default function CertificatesPage() {
               <div className="flex items-center justify-between pt-1">
                 <span className="text-[11px] text-ink/40">{certificate.includeHeader ? 'With header' : 'Without header'}</span>
                 <div className="flex items-center gap-1.5">
-                  <Button size="sm" variant="outline" onClick={() => sendOnWhatsApp(certificate)} disabled={sendingId === certificate.id} className="text-emerald-700 hover:bg-emerald-50 text-xs">
-                    <MessageCircle className="w-3.5 h-3.5 mr-1 text-emerald-600" /> WhatsApp
-                  </Button>
                   <Button size="sm" variant="outline" onClick={() => openCertificate(certificate.id)} disabled={openingId === certificate.id} className="text-plum hover:bg-lilac text-xs">
                     <Eye className="w-3.5 h-3.5 mr-1 text-plum" /> View
                   </Button>
@@ -192,7 +172,6 @@ export default function CertificatesPage() {
                 <td className="p-3 text-ink/70">{certificate.includeHeader ? 'With header' : 'Without header'}</td>
                 <td className="p-3">
                   <div className="flex items-center justify-end gap-2">
-                    <button onClick={() => sendOnWhatsApp(certificate)} disabled={sendingId === certificate.id} title="Send PDF on WhatsApp" aria-label="Send PDF on WhatsApp" className={`${actionButton} text-emerald-700 hover:bg-emerald-50 disabled:opacity-50`}><MessageCircle className="w-5 h-5" /></button>
                     <button onClick={() => openCertificate(certificate.id)} disabled={openingId === certificate.id} title="Open PDF" aria-label="Open PDF" className={`${actionButton} text-plum hover:bg-lilac disabled:opacity-50`}><Eye className="w-5 h-5" /></button>
                     <button onClick={() => { setDeleteError(''); setDeleting(certificate); }} title="Delete certificate" aria-label="Delete certificate" className={`${actionButton} text-coral hover:bg-coral/10`}><Trash2 className="w-5 h-5" /></button>
                   </div>

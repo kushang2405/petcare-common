@@ -259,7 +259,7 @@ async function sendAppointmentReminder(to, parameters, timing = null) {
 async function checkTemplatesStatus() {
   const { phoneNumberId } = readConfig();
   const wabaId = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID;
-  let phoneData = { display_phone_number: '+91 84888 20880', verified_name: 'New Life Pet Hospital' };
+  let phoneData = { display_phone_number: '', verified_name: 'Crelosia' };
   try {
     const p = await graphRequest(`/${phoneNumberId}?fields=id,display_phone_number,verified_name`);
     if (p.id) phoneData = p;

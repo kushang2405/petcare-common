@@ -8,6 +8,7 @@ import {
   SettingsContext,
   applySettingsToDocument,
   defaultSettings,
+  mergeSettings,
   readSettings,
   writeSettings,
   type ClinicSettings,
@@ -26,7 +27,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     fetchConfig<ClinicSettings>(SETTINGS_CONFIG_KEY)
       .then((serverSettings) => {
         if (!mounted || !serverSettings) return;
-        const merged = { ...defaultSettings, ...serverSettings };
+        const merged = mergeSettings(serverSettings);
         setSettings(merged);
         applySettingsToDocument(merged);
         writeSettings(merged);

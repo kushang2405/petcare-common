@@ -81,11 +81,11 @@ export const LANGUAGE_LOCALES: Record<string, string> = {
 };
 
 export const defaultSettings: ClinicSettings = {
-  clinicName: 'New Life Pet Hospital',
-  legalName: 'New Life Pet Hospital',
-  phone: '+91 84888 20880',
-  email: 'contact@newlifepethospital.com',
-  address: 'Opp. Amisha hotel, Between Delhigate & Lal Darwaja, Una Pani Road, Near Railway Station, Surat, Gujarat',
+  clinicName: 'Crelosia',
+  legalName: 'Crelosia',
+  phone: '',
+  email: 'contact@crelosia.com',
+  address: '',
   website: '',
   taxId: '',
   registrationNumber: '',
@@ -108,8 +108,8 @@ export const defaultSettings: ClinicSettings = {
   theme: 'light',
   primaryColor: '#4C1D95',
   fontSize: 'medium',
-  emailFrom: 'contact@newlifepethospital.com',
-  emailReplyTo: 'contact@newlifepethospital.com',
+  emailFrom: 'contact@crelosia.com',
+  emailReplyTo: 'contact@crelosia.com',
   smsProvider: 'Meta WhatsApp Cloud API',
   lowStockThreshold: '10',
   appointmentSlotMin: '30',
@@ -118,12 +118,29 @@ export const defaultSettings: ClinicSettings = {
   autoGenerateInvoices: true,
 };
 
+function sanitizeBrandSettings(raw: Partial<ClinicSettings>): Partial<ClinicSettings> {
+  const out = { ...raw };
+  const isLegacyName = (v?: string) => !v || /new life pet hospital/i.test(v);
+  if (isLegacyName(out.clinicName)) out.clinicName = defaultSettings.clinicName;
+  if (isLegacyName(out.legalName)) out.legalName = defaultSettings.legalName;
+  if (!out.email || /newlifepethospital/i.test(out.email)) out.email = defaultSettings.email;
+  if (!out.emailFrom || /newlifepethospital/i.test(out.emailFrom)) out.emailFrom = defaultSettings.emailFrom;
+  if (!out.emailReplyTo || /newlifepethospital/i.test(out.emailReplyTo)) out.emailReplyTo = defaultSettings.emailReplyTo;
+  if (out.address && /Opp\. Amisha hotel/i.test(out.address)) out.address = '';
+  return out;
+}
+
+export function mergeSettings(patch?: Partial<ClinicSettings> | null): ClinicSettings {
+  if (!patch) return defaultSettings;
+  return { ...defaultSettings, ...sanitizeBrandSettings(patch) };
+}
+
 export function readSettings(): ClinicSettings {
   if (typeof window === 'undefined') return defaultSettings;
   try {
     const raw = window.localStorage.getItem(SETTINGS_KEY);
     if (!raw) return defaultSettings;
-    return { ...defaultSettings, ...JSON.parse(raw) };
+    return mergeSettings(JSON.parse(raw));
   } catch {
     return defaultSettings;
   }

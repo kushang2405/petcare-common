@@ -24,9 +24,13 @@ import type { LucideIcon } from 'lucide-react';
    Roles
    ───────────────────────────────────────────────────────── */
 
-export type Role = 'Super Admin' | 'Staff';
+export type Role = 'Super Admin' | 'Admin' | 'Clinic Owner' | 'Branch Manager' | 'Staff';
 
 export const allRoles: Role[] = ['Super Admin', 'Staff'];
+
+export function isAdminRole(role?: string | null): boolean {
+  return role === 'Super Admin' || role === 'Admin' || role === 'Clinic Owner' || role === 'Branch Manager';
+}
 
 export type RoleInfo = {
   label: Role;
@@ -34,9 +38,14 @@ export type RoleInfo = {
   badgeColor: string;
 };
 
-export const roleInfo: Record<Role, RoleInfo> = {
+export const roleInfo: Record<string, RoleInfo> = {
   'Super Admin': {
     label: 'Super Admin',
+    description: 'Full control of the hospital system',
+    badgeColor: 'bg-coral/15 text-coral border-coral/20',
+  },
+  Admin: {
+    label: 'Admin',
     description: 'Full control of the hospital system',
     badgeColor: 'bg-coral/15 text-coral border-coral/20',
   },
@@ -82,8 +91,13 @@ const superAdminModules: Module[] = [
   'settings', 'analytics', 'attendance', 'leaves', 'reports', 'certificates',
 ];
 
-export const rolePermissions: Record<Role, PermissionMap> = {
-  'Super Admin': Object.fromEntries(superAdminModules.map((m) => [m, fullAccess])) as PermissionMap,
+const superAdminPermissions = Object.fromEntries(superAdminModules.map((m) => [m, fullAccess])) as PermissionMap;
+
+export const rolePermissions: Record<string, PermissionMap> = {
+  'Super Admin': superAdminPermissions,
+  Admin: superAdminPermissions,
+  'Clinic Owner': superAdminPermissions,
+  'Branch Manager': superAdminPermissions,
   Staff: {
     attendance: viewAccess,
     leaves: viewAccess,
@@ -91,7 +105,7 @@ export const rolePermissions: Record<Role, PermissionMap> = {
 };
 
 export function can(role: Role, module: Module, action: Action = 'view'): boolean {
-  const perms = rolePermissions[role]?.[module];
+  const perms = (rolePermissions[role] ?? rolePermissions.Staff)?.[module];
   if (!perms) return false;
   return perms.includes(action);
 }

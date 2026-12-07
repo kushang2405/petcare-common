@@ -9,6 +9,7 @@ import Shell from '../components/Shell';
 import { Card, Button, EmptyState, StatCard, DateInput } from '../components/ui';
 import { useDB } from '../lib/store';
 import { useAuth } from '../lib/auth';
+import { isAdminRole } from '../lib/platform';
 import {
   punchAttendance,
   isLateCheckIn,
@@ -36,7 +37,7 @@ export default function AttendancePage() {
   const [filterDate, setFilterDate] = useState(localDate());
 
   const today = localDate();
-  const isSuperAdmin = user?.role === 'Super Admin';
+  const isSuperAdmin = isAdminRole(user?.role);
 
   const myStaff = db?.staff.find((s) => s.id === user?.id || s.email === user?.email) as Staff | undefined;
   const todayRecord = myStaff?.attendance?.find((a) => a.date === today);

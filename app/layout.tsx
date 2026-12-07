@@ -8,26 +8,26 @@ import PwaRegister from './components/pwa-register';
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-plus-jakarta' });
 
 export const metadata: Metadata = {
-  title: 'New Life Pet Hospital',
+  title: 'Crelosia',
   description:
-    'New Life Pet Hospital, Surat, Gujarat. Patient records, appointments, billing and staff attendance in one place.',
+    'Crelosia veterinary clinic management. Patient records, appointments, billing and staff attendance in one place.',
 
   robots: { index: true, follow: true },
 
   openGraph: {
-    title: 'New Life Pet Hospital',
+    title: 'Crelosia',
     description:
-      'New Life Pet Hospital, Surat, Gujarat. Patient records, appointments, billing and staff attendance in one place.',
-    siteName: 'New Life Pet Hospital',
+      'Crelosia veterinary clinic management. Patient records, appointments, billing and staff attendance in one place.',
+    siteName: 'Crelosia',
     locale: 'en_IN',
     type: 'website',
   },
 
   twitter: {
     card: 'summary',
-    title: 'New Life Pet Hospital',
+    title: 'Crelosia',
     description:
-      'New Life Pet Hospital, Surat, Gujarat. Patient records, appointments, billing and staff attendance in one place.',
+      'Crelosia veterinary clinic management. Patient records, appointments, billing and staff attendance in one place.',
   },
 
   manifest: '/manifest.json',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'New Life Pet Hospital',
+    title: 'Crelosia',
   },
 };
 
@@ -101,15 +101,8 @@ d.dataset.theme=th;d.style.colorScheme=dark?'dark':'light';
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Organization',
-              name: 'New Life Pet Hospital',
-              description: 'Pet hospital in Surat, Gujarat.',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: 'Opp. Amisha hotel, Between Delhigate & Lal Darwaja, Una Pani Road, Near Railway Station',
-                addressLocality: 'Surat',
-                addressRegion: 'Gujarat',
-                addressCountry: 'IN',
-              },
+              name: 'Crelosia',
+              description: 'Veterinary clinic management system.',
             }),
           }}
         />

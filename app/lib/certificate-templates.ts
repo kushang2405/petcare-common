@@ -50,12 +50,12 @@ export type CertificateContent = {
 
 export const DEFAULT_LETTERHEAD: LetterheadSettings = {
   logoDataUrl: DEFAULT_REPORT_BANNER,
-  clinicName: 'New Life Pet Hospital',
-  address: 'Opp. Amisha hotel, Between Delhigate & Lal Darwaja, Una Pani Road, Near Railway Station, Surat, Gujarat',
-  email: 'newlifepethospital@gmail.com',
-  phone: '9586852475',
-  doctorName: 'Dr. Arshi K. Vala',
-  doctorPosition: 'M.V.Sc (Vet.) (Surgery and Radiology)',
+  clinicName: 'Crelosia',
+  address: '',
+  email: 'contact@crelosia.com',
+  phone: '',
+  doctorName: '',
+  doctorPosition: '',
 };
 
 export function buildCertificateContent(details: CertificateDetails, doctorName: string): CertificateContent {

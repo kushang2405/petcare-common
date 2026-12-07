@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Eye, FileText, MessageCircle, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Eye, FileText, Pencil, Plus, Trash2 } from 'lucide-react';
 import { createReportPdf, openPdfBlobInNewTab, openPdfDataUrlInNewTab } from '../lib/report-pdf';
-import { sendDocumentOnWhatsApp } from '../lib/whatsapp';
 import Shell from '../components/Shell';
 import { Badge, Button, Card, EmptyState, Modal, SectionTitle } from '../components/ui';
 import ReportForm from '../components/report-form';
@@ -23,7 +22,6 @@ export default function ReportsPage() {
   const [deleting, setDeleting] = useState<SavedReport | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  const [sendingId, setSendingId] = useState('');
   const [openingId, setOpeningId] = useState('');
   const [notice, setNotice] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
   const [search, setSearch] = useState('');
@@ -93,19 +91,6 @@ export default function ReportsPage() {
     }
   };
 
-  const sendOnWhatsApp = async (report: SavedReport) => {
-    setSendingId(report.id);
-    setNotice(null);
-    try {
-      await sendDocumentOnWhatsApp('reports', report.id);
-      setNotice({ tone: 'ok', text: `The ${report.reportType} report was sent on WhatsApp.` });
-    } catch (err) {
-      setNotice({ tone: 'err', text: (err as Error).message || 'Could not send the report on WhatsApp.' });
-    } finally {
-      setSendingId('');
-    }
-  };
-
   const confirmDelete = async () => {
     if (!deleting) return;
     setDeleteBusy(true);
@@ -165,9 +150,6 @@ export default function ReportsPage() {
                 <span className="text-[11px] text-ink/40">{new Date(report.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </div>
               <div className="flex items-center justify-end gap-1.5 pt-1">
-                <Button size="sm" variant="outline" onClick={() => sendOnWhatsApp(report)} disabled={sendingId === report.id} className="text-emerald-700 hover:bg-emerald-50 text-xs">
-                  <MessageCircle className="w-3.5 h-3.5 mr-1 text-emerald-600" /> WhatsApp
-                </Button>
                 <Button size="sm" variant="outline" onClick={() => openReport(report)} disabled={openingId === report.id} className="text-plum hover:bg-lilac text-xs">
                   <Eye className="w-3.5 h-3.5 mr-1 text-plum" /> View
                 </Button>
@@ -206,7 +188,6 @@ export default function ReportsPage() {
                 <td className="p-3 text-ink/70">{report.analytes?.length ?? 0}</td>
                 <td className="p-3">
                   <div className="flex items-center justify-end gap-2">
-                    <button onClick={() => sendOnWhatsApp(report)} disabled={sendingId === report.id} title="Send PDF on WhatsApp" aria-label="Send PDF on WhatsApp" className={`${actionButton} text-emerald-700 hover:bg-emerald-50 disabled:opacity-50`}><MessageCircle className="w-5 h-5" /></button>
                     <button onClick={() => openReport(report)} disabled={openingId === report.id} title="Open PDF" aria-label="Open PDF" className={`${actionButton} text-plum hover:bg-lilac disabled:opacity-50`}><Eye className="w-5 h-5" /></button>
                     <button onClick={() => openEdit(report)} title="Edit report" aria-label="Edit report" className={`${actionButton} text-sky-700 hover:bg-sky-50`}><Pencil className="w-5 h-5" /></button>
                     <button onClick={() => { setDeleteError(''); setDeleting(report); }} title="Delete report" aria-label="Delete report" className={`${actionButton} text-coral hover:bg-coral/10`}><Trash2 className="w-5 h-5" /></button>

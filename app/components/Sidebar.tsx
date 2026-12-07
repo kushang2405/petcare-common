@@ -38,13 +38,18 @@ export default function Sidebar({
       transform transition-transform duration-300 ease-out-soft
       ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
     `}>
-      <Link href="/" className="hv-slide-parent group flex items-center justify-center py-1 border-b border-line">
+      <Link href="/" className="hv-slide-parent group flex items-center justify-center gap-3 px-4 py-3.5 border-b border-line">
         {settings.clinicLogo ? (
-          <img src={settings.clinicLogo} alt={settings.clinicName} className="hv-tile max-w-[120px] w-auto h-auto rounded-xl object-contain bg-white" />
+          <img src={settings.clinicLogo} alt={settings.clinicName} className="hv-tile max-w-[200px] w-auto h-auto rounded-xl object-contain bg-white" />
         ) : (
-          <div className="hv-tile flex items-center justify-center w-16 h-16 rounded-2xl bg-plum text-white shadow-lift-sm">
-            <PawPrint className="w-9 h-9" />
-          </div>
+          <>
+            <div className="hv-tile flex items-center justify-center w-10 h-10 rounded-xl bg-plum text-white shadow-lift-sm shrink-0">
+              <PawPrint className="w-5 h-5" />
+            </div>
+            <span className="text-lg font-bold tracking-tight text-ink truncate">
+              {settings.clinicName || 'Crelosia'}
+            </span>
+          </>
         )}
       </Link>
       <nav className="min-h-0 flex-1 overflow-y-auto py-3 px-3">

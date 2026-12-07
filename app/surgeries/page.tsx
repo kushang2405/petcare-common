@@ -10,6 +10,7 @@ import {
 import Shell from '../components/Shell';
 import { Card, Button, EmptyState, Modal, Field, Input, Select, Textarea, NumberInput, DatePicker, TimeInput, Checkbox, Badge, Tabs } from '../components/ui';
 import { useDB, Surgery, StaffAssignment, EquipmentItem, AnesthesiaVital, RecoveryVital, newId, today } from '../lib/store';
+import { useSettings } from '../lib/settings';
 import { localDateISO, localTimeHHMM, nextQuarterHourHHMM, confirmDelete } from '../lib/helpers';
 
 const statuses = ['Scheduled', 'Pre-op', 'In surgery', 'Recovery', 'Completed', 'Cancelled'] as const;
@@ -91,6 +92,8 @@ const blankForm = () => ({
 
 export default function SurgeriesPage() {
   const { db, create, update, remove } = useDB();
+  const { settings } = useSettings();
+  const brandName = settings.clinicName || 'Crelosia';
   const vetNames = useMemo(() => {
     if (!db) return [] as string[];
     return db.staff.filter((s) => VET_ROLES.includes(s.role) && s.status === 'Active').map((s) => s.name);
@@ -309,7 +312,7 @@ export default function SurgeriesPage() {
       @media print{body{padding:20px}}
     </style></head><body>
     <div class="header">
-      <div><div class="clinic-name">New Life Pet Hospital</div><div class="clinic-sub">Opp. Amisha hotel, Between Delhigate & Lal Darwaja, Una Pani Road, Near Railway Station, Surat, Gujarat</div></div>
+      <div><div class="clinic-name">${brandName}</div>${settings.address ? `<div class="clinic-sub">${settings.address}</div>` : ''}</div>
       <div class="surg-num">Surgery Report No<br><b>${printS.surgeryNumber}</b><br>${printS.date} at ${printS.time}</div>
     </div>
     <div class="patient-box">
@@ -349,7 +352,7 @@ export default function SurgeriesPage() {
     <div class="footer">
       <div class="sig-line"></div>
       <div class="sig-name">${printS.staff.find((s) => s.role === 'Surgeon')?.staffName ?? ''}</div>
-      <div style="font-size:11px;color:#666">Surgeon, New Life Pet Hospital</div>
+      <div style="font-size:11px;color:#666">Surgeon, ${brandName}</div>
     </div>
     </body></html>`);
     win.document.close();
@@ -843,7 +846,7 @@ export default function SurgeriesPage() {
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-10 h-10 rounded-xl bg-plum flex items-center justify-center"><Stethoscope className="w-5 h-5 text-white" /></div>
-                  <div><div className="text-sm font-bold text-ink">New Life Pet Hospital</div><div className="text-[10px] text-ink/50">Surgery Report</div></div>
+                  <div><div className="text-sm font-bold text-ink">{brandName}</div><div className="text-[10px] text-ink/50">Surgery Report</div></div>
                 </div>
                 <div className="text-right">
                   <div className="text-[10px] text-ink/40">Report No</div>

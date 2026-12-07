@@ -10,7 +10,7 @@ import { Card, Badge, Button, EmptyState, Modal, Field, Input, Select, StatCard 
 import { useDB, Staff, newId } from '../lib/store';
 import { useAuth, updateStaffStatus, setStaffPassword } from '../lib/auth';
 import { useSettings } from '../lib/settings';
-import { staffRoleOptions, allRoles } from '../lib/platform';
+import { staffRoleOptions, allRoles, isAdminRole } from '../lib/platform';
 import { confirmDelete, showAlert } from '../lib/helpers';
 
 const statuses: Staff['status'][] = ['Active', 'On leave', 'Inactive', 'Suspended'];
@@ -36,7 +36,7 @@ export default function StaffPage() {
 
   if (!db) return <Shell module="staff" title="Staff"><div className="text-sm text-ink/50">Loading...</div></Shell>;
 
-  const isSuperAdmin = user?.role === 'Super Admin';
+  const isSuperAdmin = isAdminRole(user?.role);
   const fmtMoney = (n: number) => `${settings.currencySymbol}${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
@@ -236,7 +236,7 @@ export default function StaffPage() {
               <Input type="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+1 415 555 0200" />
             </Field>
             <Field label="Email">
-              <Input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="name@newlifepet.com" />
+              <Input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="name@crelosia.com" />
             </Field>
             {!editStaff && (
               <Field label="Password">

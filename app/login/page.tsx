@@ -11,11 +11,14 @@ type Mode = 'login' | 'reset-request' | 'reset-confirm';
 
 const REMEMBER_KEY = 'petcare-pro-remember';
 
+const DEMO_EMAIL = 'admin@petcare.pro';
+const DEMO_PASSWORD = 'admin123';
+
 export default function LoginPage() {
   const router = useRouter();
   const { settings } = useSettings();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [showPass, setShowPass] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
@@ -74,7 +77,7 @@ export default function LoginPage() {
       }
       router.push(u.role === 'Staff' ? '/attendance' : '/');
     } catch (err) {
-      setError((err as Error).message || 'Invalid email or password. Try a role card below for quick access.');
+      setError((err as Error).message || 'Invalid email or password. Use the demo credentials below for quick access.');
     } finally {
       setLoading(false);
     }
@@ -119,8 +122,13 @@ export default function LoginPage() {
           {settings.clinicLogo ? (
             <img src={settings.clinicLogo} alt={settings.clinicName} className="max-w-[150px] object-contain" />
           ) : (
-            <div className="w-14 h-14 rounded-2xl bg-plum text-white flex items-center justify-center shadow-sm">
-              <PawPrint className="w-7 h-7" />
+            <div className="flex flex-col items-center gap-2.5">
+              <div className="w-14 h-14 rounded-2xl bg-plum text-white flex items-center justify-center shadow-sm">
+                <PawPrint className="w-7 h-7" />
+              </div>
+              <span className="text-xl font-bold tracking-tight text-ink">
+                {settings.clinicName || 'Crelosia'}
+              </span>
             </div>
           )}
         </div>
@@ -143,7 +151,7 @@ export default function LoginPage() {
                     icon={Mail}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.invalid"
+                    placeholder="admin@petcare.pro"
                   />
                 </Field>
                 <Field label="Password">
@@ -201,6 +209,38 @@ export default function LoginPage() {
                   {loading ? 'Signing in...' : <>Sign in <ArrowRight className="w-4 h-4 hv-slide" /></>}
                 </button>
               </form>
+
+              <div className="mt-6 rounded-2xl border border-line bg-surface p-4 shadow-soft">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-ink">
+                    <span className="w-6 h-6 rounded-lg bg-lilac text-plum flex items-center justify-center">
+                      <Shield className="w-3.5 h-3.5" />
+                    </span>
+                    Demo Credentials (Super Admin)
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEmail(DEMO_EMAIL);
+                      setPassword(DEMO_PASSWORD);
+                      setError('');
+                    }}
+                    className="text-[11px] font-semibold text-plum hover:underline"
+                  >
+                    Fill fields
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg bg-canvas border border-line px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Email</div>
+                    <div className="font-mono text-ink font-medium select-all">{DEMO_EMAIL}</div>
+                  </div>
+                  <div className="rounded-lg bg-canvas border border-line px-3 py-2">
+                    <div className="text-[10px] uppercase tracking-wide text-ink/50 font-medium">Password</div>
+                    <div className="font-mono text-ink font-medium select-all">{DEMO_PASSWORD}</div>
+                  </div>
+                </div>
+              </div>
             </>
           )}
 

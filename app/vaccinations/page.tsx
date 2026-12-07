@@ -8,6 +8,7 @@ import {
 import Shell from '../components/Shell';
 import { Card, Button, EmptyState, Modal, Field, Input, Select, DateInput, Textarea, NumberInput, Checkbox } from '../components/ui';
 import { useDB, Vaccination, newId, today } from '../lib/store';
+import { useSettings } from '../lib/settings';
 import { confirmDelete } from '../lib/helpers';
 
 const scheduleTypes = ['Puppy', 'Kitten', 'Adult', 'Livestock', 'Custom'] as const;
@@ -61,6 +62,7 @@ const vaccineScheduleTemplates: Record<string, { name: string; doses: number }[]
 
 export default function VaccinationsPage() {
   const { db, create, update, remove } = useDB();
+  const { settings } = useSettings();
   const vets = useMemo(() => {
     if (!db) return [] as string[];
     return db.staff.filter((s) => VET_ROLES.includes(s.role) && s.status === 'Active').map((s) => s.name);
@@ -395,7 +397,7 @@ export default function VaccinationsPage() {
                 <div className="flex items-center gap-2">
                   <div className="w-10 h-10 rounded-xl bg-plum flex items-center justify-center"><Syringe className="w-5 h-5 text-white" /></div>
                   <div>
-                    <div className="text-sm font-bold text-ink">New Life Pet Hospital</div>
+                    <div className="text-sm font-bold text-ink">{settings.clinicName || 'Crelosia'}</div>
                     <div className="text-[10px] text-ink/50">Vaccination Certificate</div>
                   </div>
                 </div>
