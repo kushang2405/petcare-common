@@ -108,6 +108,7 @@ const StaffSchema = new mongoose.Schema(
       type: String,
       enum: [
         'Super Admin',
+        'Admin',
         'Staff',
         'Clinic Owner',
         'Branch Manager',

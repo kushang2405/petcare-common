@@ -138,7 +138,7 @@ const updateStatus = asyncHandler(async (req, res) => {
     return res.status(404).json({ error: 'NOT_FOUND', message: 'Requester not found' });
   }
 
-  const canManage = ['Super Admin', 'Clinic Owner', 'Branch Manager'].includes(requester.role);
+  const canManage = ['Super Admin', 'Admin', 'Clinic Owner', 'Branch Manager'].includes(requester.role);
   if (!canManage) {
     return res.status(403).json({ error: 'FORBIDDEN', message: 'You do not have permission to manage account status' });
   }
@@ -168,7 +168,7 @@ const setStaffPassword = asyncHandler(async (req, res) => {
     return res.status(404).json({ error: 'NOT_FOUND', message: 'Requester not found' });
   }
 
-  const canManage = ['Super Admin', 'Clinic Owner', 'Branch Manager'].includes(requester.role);
+  const canManage = ['Super Admin', 'Admin', 'Clinic Owner', 'Branch Manager'].includes(requester.role);
   if (!canManage) {
     return res.status(403).json({ error: 'FORBIDDEN', message: 'You do not have permission to set passwords' });
   }

@@ -44,7 +44,7 @@ function requireBranchAccess(req, res, next) {
     .then((staff) => {
       if (!staff) return res.status(401).json({ error: 'NOT_FOUND', message: 'User not found' });
 
-      if (staff.role === 'Super Admin') {
+      if (staff.role === 'Super Admin' || staff.role === 'Admin') {
         req.staff = staff;
         return next();
       }
